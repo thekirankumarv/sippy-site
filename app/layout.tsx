@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Sippy",
   description: "A desktop water reminder for Mac and Windows. Pick a 3D character and they pop up when it's time to drink.",
   openGraph: { title: "Sippy", description: "Water reminders with a friend, for Mac and Windows.", url: SITE, siteName: "Sippy", type: "website" },
+  twitter: { card: "summary_large_image", title: "Sippy", description: "Water reminders with a friend, for Mac and Windows." },
 };
 
 export const viewport: Viewport = { themeColor: "#061322", colorScheme: "dark" };
