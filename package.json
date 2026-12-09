@@ -1,0 +1,23 @@
+{
+  "name": "sippy-site",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3240",
+    "build": "next build",
+    "start": "next start -p 3240",
+    "check": "next build && tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.9"
+  }
+}
