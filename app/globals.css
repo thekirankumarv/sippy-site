@@ -317,6 +317,8 @@ section:not(.hero) { padding: clamp(72px, 10vw, 128px) clamp(16px, 5vw, 72px); m
   .stage { height: min(74svh, 640px); min-height: 440px; }
   .bubble { right: 50%; transform: translateX(50%); top: 2%; animation-name: fade; }
   .how-grid { grid-template-columns: 1fr; }
+  .desk { aspect-ratio: auto; padding: 56px 14px 32px; }
+  .pop { width: 100%; max-width: 330px; padding: 20px 14px; }
   .features dl { grid-template-columns: 1fr 1fr; }
   .nav nav { display: none; }
   .music { margin-left: auto; }
