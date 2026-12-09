@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const KEY = "sippy-music";
+const KEY = "sippy-music-v2";
 
 const read = () => {
   try {
@@ -17,28 +17,29 @@ const write = (on: boolean) => {
   } catch {}
 };
 
-/** Background music. Tries to start on load; if the browser blocks autoplay, starts on the first click or key press. */
+/** Background music, on by default. Browsers block sound until the first click or key press, so it keeps trying until one lands. */
 export function Music() {
   const ref = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
+  const [waiting, setWaiting] = useState(false);
 
   useEffect(() => {
     const a = ref.current!;
     a.volume = 0.35;
+    const events = ["pointerdown", "keydown", "touchstart"] as const;
+    const stop = () => events.forEach((t) => removeEventListener(t, start, true));
     const start = (e: Event) => {
       if (e.target instanceof Element && e.target.closest(".music")) return;
-      if (read() && a.paused) a.play().catch(() => {});
+      if (!read()) return stop();
+      a.play().then(stop, () => {});
     };
-    const opts = { once: true, capture: true };
-    const arm = () => {
-      addEventListener("pointerdown", start, opts);
-      addEventListener("keydown", start, opts);
-    };
-    if (read()) a.play().catch(arm);
-    return () => {
-      removeEventListener("pointerdown", start, opts);
-      removeEventListener("keydown", start, opts);
-    };
+    if (read()) {
+      a.play().catch(() => {
+        setWaiting(true);
+        events.forEach((t) => addEventListener(t, start, true));
+      });
+    }
+    return stop;
   }, []);
 
   const toggle = () => {
@@ -54,8 +55,8 @@ export function Music() {
 
   return (
     <>
-      <audio ref={ref} src="/audio/theme.mp3" loop preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
-      <button className="music glass pill" onClick={toggle} aria-pressed={playing} aria-label={playing ? "Pause music" : "Play music"}>
+      <audio ref={ref} src="/audio/theme.mp3" loop preload="auto" onPlay={() => (setPlaying(true), setWaiting(false))} onPause={() => setPlaying(false)} />
+      <button className={`music glass pill${waiting && !playing ? " waiting" : ""}`} onClick={toggle} aria-pressed={playing} aria-label={playing ? "Pause music" : "Play music"}>
         <span className={`eq${playing ? " live" : ""}`} aria-hidden>
           <i />
           <i />

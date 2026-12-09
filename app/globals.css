@@ -476,3 +476,5 @@ h1 .l + .l { animation-delay: 0.15s; }
 
 /* Water ripple layer */
 .ripple { position: fixed; left: -4px; top: -4px; z-index: 60; pointer-events: none; image-rendering: auto; filter: blur(0.6px); }
+.music.waiting { animation: beckon 2.4s ease-in-out infinite; color: var(--text); }
+@keyframes beckon { 50% { box-shadow: 0 0 0 1px rgba(54, 209, 255, 0.55), 0 0 26px -4px rgba(54, 209, 255, 0.8); } }
